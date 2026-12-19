@@ -3,6 +3,9 @@ const scene2 = document.getElementById('scene2');
 const scene3 = document.getElementById('scene3');
 const scene4 = document.getElementById('scene4');
 
+const iframe = document.querySelector('#popupVideo iframe');
+iframe.src = iframe.src;
+
 const circleBack = document.getElementById('toScene4');
 const opened = new Set();            // remembers which popups have been opened
 
