@@ -88,6 +88,20 @@ html, body { height: 100%; overflow: hidden; background: #000; }
   animation: pulse 1.8s infinite;
 }
 
+.circleBack {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .8s ease, visibility 0s .8s;
+}
+
+.circleBack.show{
+  opacity: 1; visibility: visible; pointer-events: auto;
+  position: absolute; bottom: 9cqh; left: 49.5%;
+  width: 4cqw; height: 4cqw; transform: translate(-50%, -50%);
+  border-radius: 50%; border: 4px solid transparent; background: rgba(255,255,255,.25);
+  cursor: pointer;
+  animation: pulse 1.8s infinite;
+}
+
 .circleClose {
   position: absolute; top: 10%; left: 92%;
   width: 5cqw; height: 5cqw; transform: translate(-50%, -50%);
@@ -120,3 +134,81 @@ html, body { height: 100%; overflow: hidden; background: #000; }
   width: 55%; max-height: 60%;
   object-fit: contain;
 }
+
+#popupMail .chat {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75%;
+  height: 70%;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  overflow: hidden;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+}
+/* header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+.chat-title {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #111;
+}
+.chat-date {
+  font-size: 1.2rem;
+  color: #888;
+  margin-top: 6px;
+}
+/* messages area */
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg { display: flex; flex-direction: column; 
+  max-width: 70%; animation: pop .3s ease-out; }
+.msg.left  { align-self: flex-start; align-items: flex-start; }   /* M, B */
+.msg.right { align-self: flex-end;   align-items: flex-end; }     /* Cha  */
+.msg-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.msg .name {
+  font-size: 16px;
+  color: #fff;
+  margin: 0 8px 3px;
+  text-shadow: 0 1px 3px rgba(0,0,0,.4);
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.left .bubble {
+  background: rgba(255,255,255,.65);   /* transparent white */
+  color: #111;
+  border-bottom-left-radius: 4px;
+}
+.right .bubble {
+  background: rgba(10,132,255,.75);    /* transparent blue */
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  font-size: 1.3rem;
+}
+/* stickers have no bubble */
+.sticker { width: 200px; height: auto; }
+
+@keyframes pop   { from { opacity: 0; transform: translateY(10px) scale(.95); } to { opacity: 1; transform: none; } }

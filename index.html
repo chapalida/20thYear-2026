@@ -34,20 +34,20 @@
     <button class="circleVideo" id="openVideo"></button>
     <button class="circlePicture" id="openPicture"></button>
     <button class="circleMail" id="openMail"></button>
+    <button class="circleBack" id="toScene4"></button>
 
     <!-- option 1: video -->
     <div class="popup" id="popupVideo">
       <img class="folder" src="pics/scene4/folder.png" alt="">
       <video class="content" controls playsinline preload="metadata">
-        <source src="pics/scene4/video.mp4" type="video/mp4">
+        <source src="pics/scene4/video-short.mp4" type="video/mp4">
       </video>
       <button class="circleClose" aria-label="Close"></button>
     </div>    
 
     <!-- option 2: picture -->
     <div class="popup" id="popupPicture">
-      <img class="folder" src="pics/scene4/folder.png" alt="">
-      <img class="content" src="pics/scene4/picture.png" alt="">
+      <img class="folder" src="pics/scene4/picture.png" alt="">
       <button class="circleClose" aria-label="Close"></button>
     </div>
 
@@ -56,8 +56,27 @@
       <img class="layer folder" id="folder" src="pics/scene4/folder.png" alt="">
       <img class="layer background" src="pics/scene4/mail.png" alt="">
       <button class="circleClose" aria-label="Close"></button>
-     </div>
 
+      <div class="chat">
+      <!-- header -->
+        <div class="chat-header">
+          <img class="chat-avatar" src="pics/scene4/profile.png" alt="">
+          <div>
+            <div class="chat-title">3Beauty (3)</div>
+            <div class="chat-date">Fri, 19 Dec 2026  20:20</div>
+          </div>
+        </div>
+
+        <!-- messages -->
+        <div class="chat-body" id="chatBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 4-->
+  <section id="scene4" class="scene">
+    <img class="layer background" src="pics/scene4/bg.png" alt="">
+    <img class="layer flower"      src="pics/scene4/flower.png"      alt="">
   </section>
 
   <script src="script.js"></script>
