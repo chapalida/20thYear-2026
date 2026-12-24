@@ -39,13 +39,22 @@ test("the welcome popup opens by itself and its example button shows a tip", asy
   await expect(tip).toBeHidden();
 
   await page.locator("#exampleButton").click();
-  await expect(tip).toHaveText("yes, find out more hidden message!");
+  await expect(tip).toHaveText("Yes, find out more hidden messages!");
   await expect(tip).toBeInViewport({ ratio: 1 });
   await page.waitForTimeout(2000);
   await expect(tip).toBeVisible();
   await expect(tip).toBeHidden({ timeout: 1500 });
 
   await closeWelcome(page);
+});
+
+test("round buttons turn whiter under the mouse", async ({ page }) => {
+  await closeWelcome(page);
+  const circle = page.locator("#toScene2");
+  await page.mouse.move(0, 0);
+  await expect(circle).toHaveCSS("background-color", "rgba(255, 255, 255, 0.1)");
+  await circle.hover();
+  await expect(circle).toHaveCSS("background-color", "rgba(255, 255, 255, 0.3)");
 });
 
 test("the story can be followed from the first scene to the last", async ({ page }) => {

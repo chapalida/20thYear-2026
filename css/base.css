@@ -10,6 +10,8 @@
 :root {
   --font-heading: Caveat, cursive;
   --font-text: -apple-system, "Segoe UI", Roboto, sans-serif;
+  --circle-fill: rgb(255 255 255 / 25%);
+  --circle-fill-hover: rgb(255 255 255 / 30%);
   --zoom-duration: 1.2s;
   --zoom-ease: cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -30,6 +32,13 @@ body {
 :focus-visible {
   outline: 3px solid #0a4fd0;
   outline-offset: 3px;
+}
+
+/* With a mouse the circles start out clearer, so that the hover color stands out */
+@media (hover: hover) {
+  :root {
+    --circle-fill: rgb(255 255 255 / 10%);
+  }
 }
 
 @keyframes wind {

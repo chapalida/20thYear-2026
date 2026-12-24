@@ -104,10 +104,20 @@
   transform: translate(-50%, -50%);
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / 25%) url("../assets/images/popups/close.webp") center / contain
-    no-repeat;
+  background: url("../assets/images/popups/close.webp") center / contain no-repeat;
   cursor: pointer;
   animation: pulse 1.8s infinite;
+}
+
+/* On top of the drawn X, which would hide a background color */
+@media (hover: hover) {
+  .popup__close:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--circle-fill-hover);
+  }
 }
 
 /*

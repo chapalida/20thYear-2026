@@ -1,4 +1,4 @@
-const TIP_TEXT = "yes, find out more hidden message!";
+const TIP_TEXT = "Yes, find out more hidden messages!";
 const TIP_DURATION = 3000;
 
 /** Opens the introduction and lets people try out the example button. */
