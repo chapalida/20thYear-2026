@@ -16,10 +16,12 @@
   --height: max(100dvh, 100vw * 9 / 16);
   --focus-x: 0.5;
   --focus-y: 0.5;
+  --left: clamp(100vw - var(--width), 50vw - var(--focus-x) * var(--width), 0px);
+  --top: clamp(100dvh - var(--height), 50dvh - var(--focus-y) * var(--height), 0px);
 
   position: absolute;
-  left: clamp(100vw - var(--width), 50vw - var(--focus-x) * var(--width), 0px);
-  top: clamp(100dvh - var(--height), 50dvh - var(--focus-y) * var(--height), 0px);
+  left: var(--left);
+  top: var(--top);
   width: var(--width);
   height: var(--height);
   container-type: size;
@@ -80,6 +82,22 @@
 
 .sways {
   animation: wind 5s ease-in-out infinite;
+}
+
+/* In the middle of the screen, also when part of the scene is cut off */
+.scene__heading {
+  position: absolute;
+  left: calc(50vw - var(--left));
+  top: calc(50dvh - var(--top));
+  width: 92vw;
+  transform: translate(-50%, -50%);
+  color: #3d352b;
+  font: 700 clamp(3rem, 8vw, 8rem) / 1 var(--font-heading);
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 0 0.1em #fff8e4,
+    0 0 0.35em #fff8e4;
 }
 
 /* ---------- Round buttons ---------- */

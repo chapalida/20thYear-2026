@@ -1,6 +1,15 @@
 /* Reset, shared values and shared animations */
 
+@font-face {
+  font-family: Caveat;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/caveat-bold.woff2") format("woff2");
+}
+
 :root {
+  --font-heading: Caveat, cursive;
+  --font-text: -apple-system, "Segoe UI", Roboto, sans-serif;
   --zoom-duration: 1.2s;
   --zoom-ease: cubic-bezier(0.65, 0, 0.35, 1);
 }

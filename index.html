@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/scenes.css" />
     <link rel="stylesheet" href="css/popups.css" />
     <link rel="stylesheet" href="css/chat.css" />
+    <link rel="stylesheet" href="css/welcome.css" />
     <script type="module" src="js/main.js"></script>
   </head>
 
@@ -81,8 +82,36 @@
       <section id="scene4" class="scene" inert>
         <img class="layer" src="assets/images/scene4/background.webp" alt="" />
         <img class="layer sways" src="assets/images/scene4/flower.webp" alt="" />
+        <h1 class="scene__heading">Happy 20th Year Anniversary</h1>
       </section>
     </main>
+
+    <!-- Welcome popup: opens by itself when the page loads -->
+    <dialog id="popupWelcome" class="popup" aria-labelledby="welcomeTitle">
+      <div class="popup__card popup__card--tall">
+        <img class="popup__art" src="assets/images/popups/panel.webp" alt="" />
+        <div class="welcome">
+          <h2 id="welcomeTitle" class="welcome__title" tabindex="-1" autofocus>
+            Welcome to 20thYears-2026!
+          </h2>
+          <p>
+            Quick heads-up before you dive in. This is a game simulator I made for my special
+            occasion!
+          </p>
+          <p>This hovering button is clickable, and you will see it all around.</p>
+          <div class="welcome__example">
+            <button
+              type="button"
+              id="exampleButton"
+              class="hotspot hotspot--example"
+              aria-label="Example button"
+            ></button>
+            <p id="exampleTip" class="welcome__tip" role="status"></p>
+          </div>
+        </div>
+        <button type="button" class="popup__close" aria-label="Close"></button>
+      </div>
+    </dialog>
 
     <!-- Popup 1: video. The player address is only loaded while the popup is open. -->
     <dialog id="popupVideo" class="popup" aria-label="Video">
@@ -126,9 +155,10 @@
             class="chat__body"
             role="log"
             tabindex="0"
-            aria-label="Conversation. Press Enter for the next message."
+            aria-label="Conversation"
           ></div>
         </div>
+        <button type="button" class="chat__continue" autofocus>click to continue</button>
         <button type="button" class="popup__close" aria-label="Close"></button>
       </div>
     </dialog>

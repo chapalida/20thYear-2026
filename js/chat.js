@@ -17,10 +17,11 @@ function createMessage({ from, side, text, sticker, alt }) {
 
 /**
  * Shows the conversation one message at a time: the first when the popup is
- * opened, the next on every click or Enter/Space. Shown messages stay.
+ * opened, the next on every click in the popup. Shown messages stay.
  */
 export function setUpChat(popup) {
   const body = popup.querySelector(".chat__body");
+  const continueButton = popup.querySelector(".chat__continue");
   const openButton = document.querySelector(`[data-opens="${popup.id}"]`);
   let shown = 0;
 
@@ -29,6 +30,7 @@ export function setUpChat(popup) {
     body.append(createMessage(messages[shown]));
     body.scrollTop = body.scrollHeight;
     shown += 1;
+    if (shown === messages.length) continueButton.textContent = "reach the end";
   }
 
   openButton.addEventListener("click", () => {
@@ -37,11 +39,5 @@ export function setUpChat(popup) {
 
   popup.addEventListener("click", (event) => {
     if (!event.target.closest(".popup__close")) showNextMessage();
-  });
-
-  body.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    showNextMessage();
   });
 }
