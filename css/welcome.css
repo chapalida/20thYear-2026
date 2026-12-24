@@ -55,3 +55,30 @@
 .welcome__tip:empty {
   display: none;
 }
+
+/* The tip takes the place of the hint while it is shown */
+.welcome__example:has(.welcome__tip:not(:empty)) + .welcome__hint {
+  visibility: hidden;
+}
+
+.welcome__hint {
+  color: #5c5346;
+  font-size: 0.9em;
+}
+
+/* Computers and tablets; phones keep everything centered */
+@media (min-aspect-ratio: 1/1) and (min-height: 501px) {
+  .welcome {
+    inset: 13% 17% 14%;
+  }
+
+  .welcome__title {
+    font-size: clamp(3rem, 6.5cqw, 6rem);
+  }
+
+  .welcome > p:not(.welcome__hint) {
+    align-self: stretch;
+    text-align: left;
+    text-wrap: pretty;
+  }
+}

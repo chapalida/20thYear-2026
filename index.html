@@ -91,9 +91,9 @@
       <div class="popup__card popup__card--tall">
         <img class="popup__art" src="assets/images/popups/panel.webp" alt="" />
         <div class="welcome">
-          <h2 id="welcomeTitle" class="welcome__title" tabindex="-1" autofocus>
+          <h1 id="welcomeTitle" class="welcome__title" tabindex="-1" autofocus>
             Welcome to 20thYears-2026!
-          </h2>
+          </h1>
           <p>
             Quick heads-up before you dive in. This is a game simulator I made for my special
             occasion!
@@ -108,22 +108,25 @@
             ></button>
             <p id="exampleTip" class="welcome__tip" role="status"></p>
           </div>
+          <p class="welcome__hint">Rotate your screen to landscape mode for the best experience.</p>
         </div>
         <button type="button" class="popup__close" aria-label="Close"></button>
       </div>
     </dialog>
 
-    <!-- Popup 1: video. The player address is only loaded while the popup is open. -->
+    <!-- Popup 1: video -->
     <dialog id="popupVideo" class="popup" aria-label="Video">
       <div class="popup__card">
         <img class="popup__art" src="assets/images/popups/panel.webp" alt="" />
-        <iframe
-          class="popup__video"
-          title="Anniversary video"
-          data-src="https://drive.google.com/file/d/1mrXF0tGazfVks_lSUI3k7DY6Le05PzvZ/preview"
-          allow="autoplay; fullscreen"
-          allowfullscreen
-        ></iframe>
+        <!-- A gray placeholder, until js/video.js has loaded the player from data-src -->
+        <div class="popup__video">
+          <iframe
+            title="Anniversary video"
+            data-src="https://drive.google.com/file/d/1mrXF0tGazfVks_lSUI3k7DY6Le05PzvZ/preview"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </div>
         <!-- autofocus: with the focus inside the video, the Escape key would not close the popup -->
         <button type="button" class="popup__close" aria-label="Close" autofocus></button>
       </div>
@@ -158,7 +161,7 @@
             aria-label="Conversation"
           ></div>
         </div>
-        <button type="button" class="chat__continue" autofocus>click to continue</button>
+        <button type="button" class="chat__continue" autofocus>Click to continue</button>
         <button type="button" class="popup__close" aria-label="Close"></button>
       </div>
     </dialog>

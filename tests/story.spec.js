@@ -65,22 +65,45 @@ test("the story can be followed from the first scene to the last", async ({ page
   await expect(page.locator("#scene4")).toHaveClass(/is-active/);
 
   // The heading sits in the middle of the screen, whatever its shape
-  const box = await page.getByRole("heading", { level: 1 }).boundingBox();
+  const box = await page
+    .getByRole("heading", { name: "Happy 20th Year Anniversary" })
+    .boundingBox();
   const { width, height } = page.viewportSize();
   expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThan(2);
   expect(Math.abs(box.y + box.height / 2 - height / 2)).toBeLessThan(2);
 });
 
-test("closing the video popup stops the video", async ({ page }) => {
-  await goToPhone(page);
-  const player = page.locator("#popupVideo iframe");
-  await expect(player).not.toHaveAttribute("src");
+test("the video is loaded before it is opened, and stops on closing", async ({ page }) => {
+  const video = page.locator(".popup__video");
+  const player = page.frameLocator(".popup__video iframe").locator("body");
+  await expect(video).toHaveClass(/is-loaded/);
 
+  await goToPhone(page);
   await page.locator("#openVideo").click();
-  await expect(player).toHaveAttribute("src", /drive\.google\.com/);
+  await player.evaluate((body) => (body.id = "playing"));
 
   await page.keyboard.press("Escape");
-  await expect(player).not.toHaveAttribute("src");
+  await expect(page.locator("#popupVideo")).toBeHidden();
+  await expect(player).not.toHaveId("playing");
+  await expect(video).toHaveClass(/is-loaded/);
+});
+
+test("a gray placeholder shows until the video has loaded", async ({ page }) => {
+  let finishLoading;
+  const loading = new Promise((resolve) => (finishLoading = resolve));
+  await page.route("https://drive.google.com/**", async (route) => {
+    await loading;
+    await route.fulfill({ contentType: "text/html", body: "video" });
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await goToPhone(page);
+  await page.locator("#openVideo").click();
+
+  const player = page.locator(".popup__video iframe");
+  await expect(page.locator(".popup__video")).toBeVisible();
+  await expect(player).toHaveCSS("opacity", "0");
+  finishLoading();
+  await expect(player).toHaveCSS("opacity", "1");
 });
 
 test("the chat shows every message and keeps them after closing", async ({ page }) => {
@@ -93,10 +116,10 @@ test("the chat shows every message and keeps them after closing", async ({ page 
   await expect(shown).toHaveCount(2);
 
   const continueButton = page.locator(".chat__continue");
-  await expect(continueButton).toHaveText("click to continue");
+  await expect(continueButton).toHaveText("Click to continue");
   await continueButton.focus();
   for (let i = 2; i < messages.length; i++) await page.keyboard.press("Enter");
-  await expect(continueButton).toHaveText("reach the end");
+  await expect(continueButton).toHaveText("Reach the end");
   await expect(shown).toHaveCount(messages.length);
   await expect(shown.last()).toBeInViewport({ ratio: 0.9 });
 

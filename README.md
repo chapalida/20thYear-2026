@@ -36,6 +36,7 @@ browsers only load JavaScript modules from a server. The Live Server extension i
 | `css/popups.css`, `chat.css`       | The popups and the conversation                              |
 | `js/main.js`                       | Starts everything                                            |
 | `js/scenes.js`, `popups.js`        | Zooming between scenes, opening and closing popups           |
+| `js/video.js`                      | Loads the video player and stops it on closing               |
 | `js/chat.js`                       | Shows the conversation one message at a time                 |
 | `css/welcome.css`, `js/welcome.js` | The introduction that opens with the page                    |
 | `js/chat-messages.js`              | **The text of the conversation**                             |

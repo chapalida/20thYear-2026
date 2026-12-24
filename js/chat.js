@@ -30,7 +30,7 @@ export function setUpChat(popup) {
     body.append(createMessage(messages[shown]));
     body.scrollTop = body.scrollHeight;
     shown += 1;
-    if (shown === messages.length) continueButton.textContent = "reach the end";
+    if (shown === messages.length) continueButton.textContent = "Reach the end";
   }
 
   openButton.addEventListener("click", () => {

@@ -12,8 +12,6 @@ export function setUpPopups({ onAllSeen }) {
   for (const button of openButtons) {
     button.addEventListener("click", () => {
       const popup = document.getElementById(button.dataset.opens);
-      const player = popup.querySelector("iframe");
-      if (player) player.src = player.dataset.src;
       popup.showModal();
       seen.add(popup.id);
     });
@@ -23,8 +21,6 @@ export function setUpPopups({ onAllSeen }) {
     popup.querySelector(".popup__close").addEventListener("click", () => popup.close());
 
     popup.addEventListener("close", () => {
-      // Unloading the player is the only way to stop an embedded Drive video
-      popup.querySelector("iframe")?.removeAttribute("src");
       if (seen.size === openButtons.length) onAllSeen();
     });
   }
