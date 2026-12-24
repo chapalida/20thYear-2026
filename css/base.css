@@ -1,0 +1,52 @@
+/* Reset, shared values and shared animations */
+
+:root {
+  --zoom-duration: 1.2s;
+  --zoom-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+:focus-visible {
+  outline: 3px solid #0a4fd0;
+  outline-offset: 3px;
+}
+
+@keyframes wind {
+  0%,
+  100% {
+    transform: skewX(-2deg) rotate(-0.6deg);
+  }
+  50% {
+    transform: skewX(2deg) rotate(0.6deg);
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 70%);
+  }
+  to {
+    box-shadow: 0 0 0 28px rgb(255 255 255 / 0%);
+  }
+}
+
+/* For people who turned on "reduce motion" on their device */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::backdrop {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+}

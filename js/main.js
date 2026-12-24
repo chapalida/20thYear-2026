@@ -1,0 +1,12 @@
+import { setUpChat } from "./chat.js";
+import { setUpPopups } from "./popups.js";
+import { setUpScenes } from "./scenes.js";
+
+const homeButton = document.getElementById("toScene4");
+
+setUpScenes();
+setUpChat(document.getElementById("popupMail"));
+setUpPopups({
+  // The way to the last scene appears once everything on the phone was opened
+  onAllSeen: () => homeButton.classList.add("is-visible"),
+});

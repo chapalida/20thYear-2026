@@ -1,88 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HBDMM2026</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
-  </style>
-  <link rel="stylesheet" type="text/css" href="style.css" media="all">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A small interactive story for our 20th anniversary." />
+    <title>HBDMM2026</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/scenes.css" />
+    <link rel="stylesheet" href="css/popups.css" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
 
-<body>
-  <!-- Screen 1-->
-  <section id="scene1" class="scene active">
-    <img class="layer background" src="pics/scene1/bg.png" alt="">
-    <img class="layer plants"      src="pics/scene1/plants.png"      alt="">
-    <img class="layer mainplant"      src="pics/scene1/mainplant.png"      alt="">
-    <button class="circle" id="toScene2" aria-label="Zoom in"></button>
-  </section>
+  <body>
+    <main class="stage">
+      <!-- Scene 1: outside the window -->
+      <section id="scene1" class="scene is-active">
+        <img class="layer" src="assets/images/scene1/background.webp" alt="" />
+        <img class="layer layer--low sways" src="assets/images/scene1/plants.webp" alt="" />
+        <img class="layer" src="assets/images/scene1/main-plant.webp" alt="" />
+        <button
+          type="button"
+          id="toScene2"
+          class="hotspot hotspot--window"
+          data-go-to="scene2"
+          aria-label="Look through the window"
+        ></button>
+      </section>
 
-  <!-- Screen 2-->
-  <section id="scene2" class="scene">
-    <img class="layer background" src="pics/scene2/bg.png" alt="">
-    <img class="layer flower"      src="pics/scene2/flower.png"      alt="">
-    <button class="circle2" id="toScene3" aria-label="Zoom in"></button>
-  </section>
+      <!-- Scene 2: the table -->
+      <section id="scene2" class="scene" inert>
+        <img class="layer" src="assets/images/scene2/background.webp" alt="" />
+        <img class="layer sways" src="assets/images/scene2/flower.webp" alt="" />
+        <button
+          type="button"
+          id="toScene3"
+          class="hotspot hotspot--phone"
+          data-go-to="scene3"
+          aria-label="Pick up the phone"
+        ></button>
+      </section>
 
-  <!-- Screen 3-->
-  <section id="scene3" class="scene">
-    <img class="layer background" src="pics/scene2/bg.png" alt="">
-    <img class="layer phone"      src="pics/scene3/bg-phone.png"      alt="">
-    <img class="layer icons"      src="pics/scene3/icons.png"      alt="">
-    <button class="circleVideo" id="openVideo"></button>
-    <button class="circlePicture" id="openPicture"></button>
-    <button class="circleMail" id="openMail"></button>
-    <button class="circleBack" id="toScene4"></button>
+      <!-- Scene 3: the phone. The home button appears once all three popups were opened. -->
+      <section id="scene3" class="scene" inert>
+        <img class="layer" src="assets/images/scene2/background.webp" alt="" />
+        <img class="layer" src="assets/images/scene3/phone.webp" alt="" />
+        <img class="layer sways" src="assets/images/scene3/icons.webp" alt="" />
+        <button
+          type="button"
+          id="openVideo"
+          class="hotspot hotspot--video"
+          data-opens="popupVideo"
+          aria-label="Open the video"
+        ></button>
+        <button
+          type="button"
+          id="openPicture"
+          class="hotspot hotspot--picture"
+          data-opens="popupPicture"
+          aria-label="Open the picture"
+        ></button>
+        <button
+          type="button"
+          id="openMail"
+          class="hotspot hotspot--mail"
+          data-opens="popupMail"
+          aria-label="Open the messages"
+        ></button>
+        <button
+          type="button"
+          id="toScene4"
+          class="hotspot hotspot--home"
+          data-go-to="scene4"
+          aria-label="Put the phone down"
+        ></button>
+      </section>
 
-    <!-- option 1: video -->
-    <div class="popup" id="popupVideo">
-      <img class="folder" src="pics/scene4/folder.png" alt="">
-      <iframe 
-        class="content"
-        src="https://drive.google.com/file/d/1mrXF0tGazfVks_lSUI3k7DY6Le05PzvZ/preview" 
-        width="640" 
-        height="500" 
-        allow="autoplay" 
-        allowfullscreen>
-      </iframe>
-      <button class="circleClose" aria-label="Close"></button>
-    </div>    
+      <!-- Scene 4: the table, in colour -->
+      <section id="scene4" class="scene" inert>
+        <img class="layer" src="assets/images/scene4/background.webp" alt="" />
+        <img class="layer sways" src="assets/images/scene4/flower.webp" alt="" />
+      </section>
+    </main>
 
-    <!-- option 2: picture -->
-    <div class="popup" id="popupPicture">
-      <img class="folder" src="pics/scene4/picture.png" alt="">
-      <button class="circleClose" aria-label="Close"></button>
-    </div>
-
-    <!-- option 3: mail -->
-     <div class="popup" id="popupMail">
-      <img class="layer folder" id="folder" src="pics/scene4/folder.png" alt="">
-      <img class="layer background" src="pics/scene4/mail.png" alt="">
-      <button class="circleClose" aria-label="Close"></button>
-
-      <div class="chat">
-      <!-- header -->
-        <div class="chat-header">
-          <img class="chat-avatar" src="pics/scene4/profile.png" alt="">
-          <div>
-            <div class="chat-title">3Beauty (3)</div>
-            <div class="chat-date">Fri, 19 Dec 2026  20:20</div>
-          </div>
-        </div>
-
-        <!-- messages -->
-        <div class="chat-body" id="chatBody"></div>
+    <!-- Popup 1: video. The player address is only loaded while the popup is open. -->
+    <dialog id="popupVideo" class="popup" aria-label="Video">
+      <div class="popup__card">
+        <img class="popup__art" src="assets/images/popups/panel.webp" alt="" />
+        <iframe
+          class="popup__video"
+          title="Anniversary video"
+          data-src="https://drive.google.com/file/d/1mrXF0tGazfVks_lSUI3k7DY6Le05PzvZ/preview"
+          allow="autoplay; fullscreen"
+          allowfullscreen
+        ></iframe>
+        <!-- autofocus: with the focus inside the video, the Escape key would not close the popup -->
+        <button type="button" class="popup__close" aria-label="Close" autofocus></button>
       </div>
-    </div>
-  </section>
+    </dialog>
 
-  <!-- Screen 4-->
-  <section id="scene4" class="scene">
-    <img class="layer background" src="pics/scene4/bg.png" alt="">
-    <img class="layer flower"      src="pics/scene4/flower.png"      alt="">
-  </section>
+    <!-- Popup 2: picture -->
+    <dialog id="popupPicture" class="popup" aria-label="Picture">
+      <div class="popup__card">
+        <img
+          class="popup__art"
+          src="assets/images/popups/memo.webp"
+          alt="Pencil sketches of friends on trips together, with the word MEMO in the middle"
+        />
+        <button type="button" class="popup__close" aria-label="Close"></button>
+      </div>
+    </dialog>
 
-  <script src="script.js"></script>
-</body>
+    <!-- Popup 3: messages. The messages themselves are in js/chat-messages.js. -->
+    <dialog id="popupMail" class="popup" aria-label="Messages">
+      <div class="popup__card popup__card--tall">
+        <img class="popup__art" src="assets/images/popups/panel.webp" alt="" />
+        <div class="chat">
+          <header class="chat__header">
+            <h2 class="chat__title">3Beauty (3)</h2>
+            <p class="chat__date">Fri, 19 Dec 2026 20:20</p>
+          </header>
+          <div
+            id="chatBody"
+            class="chat__body"
+            role="log"
+            tabindex="0"
+            aria-label="Conversation. Press Enter for the next message."
+          ></div>
+        </div>
+        <button type="button" class="popup__close" aria-label="Close"></button>
+      </div>
+    </dialog>
+  </body>
+</html>

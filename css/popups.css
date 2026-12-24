@@ -1,0 +1,113 @@
+/* The three popups that open from the phone */
+
+.popup {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow: clip;
+  border: 0;
+  background: none;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+}
+
+.popup[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .popup[open] {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.popup::backdrop {
+  background: none;
+}
+
+/* The card keeps the 16:9 shape of the artwork and always fits on the screen */
+.popup__card {
+  --width: min(100vw, 100dvh * 16 / 9);
+  --height: calc(var(--width) * 9 / 16);
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--width);
+  height: var(--height);
+  transform: translate(-50%, -50%);
+  container-type: size;
+}
+
+.popup__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.popup__video {
+  position: absolute;
+  left: 22.5%;
+  top: 22%;
+  width: 55%;
+  height: 60%;
+  border: 0;
+}
+
+.popup__close {
+  position: absolute;
+  left: 92%;
+  top: 9.6%;
+  width: 5cqw;
+  height: 5cqw;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 25%) url("../assets/images/popups/close.webp") center / contain
+    no-repeat;
+  cursor: pointer;
+  animation: pulse 1.8s infinite;
+}
+
+/*
+ * Portrait phones: the card is a little wider than the screen, because the
+ * artwork has empty margins, and the close button moves above the paper.
+ */
+@media (max-aspect-ratio: 1/1) {
+  .popup__card {
+    --width: 120vw;
+  }
+
+  .popup__card--tall {
+    --height: min(80dvh, 150vw);
+  }
+
+  .popup__video {
+    left: 14%;
+    top: 14%;
+    width: 72%;
+    height: 68%;
+  }
+
+  .popup__close {
+    left: 85%;
+    top: -4cqw;
+    width: 48px;
+    height: 48px;
+  }
+
+  .popup__card--tall .popup__close {
+    top: 3%;
+  }
+}
