@@ -12,7 +12,7 @@
 
 .welcome__title {
   color: #3d352b;
-  font: 700 clamp(2rem, 5cqw, 4.5rem) / 1.1 var(--font-heading);
+  font: 700 clamp(1.5rem, 4.35cqw, 4rem) / 1.1 var(--font-heading);
   text-align: center;
   text-wrap: balance;
 }
@@ -63,11 +63,6 @@
   display: none;
 }
 
-/* The tip takes the place of the last point while it is shown */
-.welcome__points li:has(.welcome__tip:not(:empty)) + li {
-  visibility: hidden;
-}
-
 /* Phones held sideways have little height, so keep each point on one line */
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) {
   .welcome {
@@ -80,9 +75,5 @@
 @media (min-aspect-ratio: 1/1) and (min-height: 501px) {
   .welcome {
     top: 17%;
-  }
-
-  .welcome__title {
-    font-size: clamp(3rem, 6.5cqw, 6rem);
   }
 }
