@@ -2,21 +2,19 @@
 
 .welcome {
   position: absolute;
-  inset: 13% 15% 14%;
+  inset: 14% 16% 13%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(8px, 1.8cqw, 24px);
+  gap: clamp(6px, 1.5cqw, 20px);
   color: #333;
   font: clamp(1rem, 1.9cqw, 1.6rem) / 1.4 var(--font-text);
-  text-align: center;
-  text-wrap: balance;
 }
 
 .welcome__title {
   color: #3d352b;
   font: 700 clamp(2rem, 5cqw, 4.5rem) / 1.1 var(--font-heading);
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* Gets the focus on opening, so that no button looks selected yet */
@@ -24,9 +22,17 @@
   outline: none;
 }
 
+.welcome__points {
+  display: grid;
+  gap: inherit;
+  padding-left: 1.2em;
+}
+
 .welcome__example {
   position: relative;
-  margin-top: clamp(8px, 1.5cqw, 20px);
+  width: fit-content;
+  margin: clamp(8px, 1.5cqw, 20px) auto 0;
+  translate: -0.6em; /* half the indent of the points, to center it on the paper */
 }
 
 .hotspot--example {
@@ -50,35 +56,33 @@
   background: #fff;
   box-shadow: 0 2px 10px rgb(0 0 0 / 20%);
   font-size: 1rem;
+  text-align: center;
 }
 
 .welcome__tip:empty {
   display: none;
 }
 
-/* The tip takes the place of the hint while it is shown */
-.welcome__example:has(.welcome__tip:not(:empty)) + .welcome__hint {
+/* The tip takes the place of the last point while it is shown */
+.welcome__points li:has(.welcome__tip:not(:empty)) + li {
   visibility: hidden;
 }
 
-.welcome__hint {
-  color: #5c5346;
-  font-size: 0.9em;
+/* Phones held sideways have little height, so keep each point on one line */
+@media (min-aspect-ratio: 1/1) and (max-height: 500px) {
+  .welcome {
+    inset-inline: 14%;
+    font-size: 0.95rem;
+  }
 }
 
-/* Computers and tablets; phones keep everything centered */
+/* Computers and tablets */
 @media (min-aspect-ratio: 1/1) and (min-height: 501px) {
   .welcome {
-    inset: 13% 17% 14%;
+    top: 17%;
   }
 
   .welcome__title {
     font-size: clamp(3rem, 6.5cqw, 6rem);
-  }
-
-  .welcome > p:not(.welcome__hint) {
-    align-self: stretch;
-    text-align: left;
-    text-wrap: pretty;
   }
 }
