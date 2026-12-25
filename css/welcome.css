@@ -37,7 +37,7 @@
 .welcome__example {
   position: relative;
   width: fit-content;
-  padding-bottom: 48px; /* room for the tip */
+  padding-top: 48px; /* room for the tip */
   margin: clamp(8px, 1.5cqw, 20px) auto 0;
   translate: -0.6em; /* half the indent of the points, to center it on the paper */
 }
@@ -53,7 +53,7 @@
 
 .welcome__tip {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 50%;
   width: max-content;
   padding: 8px 14px;
