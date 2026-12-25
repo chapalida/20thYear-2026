@@ -1,0 +1,178 @@
+/* Full-screen scenes, their image layers and the round buttons on them */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+}
+
+/*
+ * A scene always keeps the 16:9 shape of the artwork and covers the screen, so
+ * part of it is cut off on other screen shapes. --focus-x and --focus-y (0 to 1)
+ * name the point of the artwork that has to stay visible.
+ */
+.scene {
+  --width: max(100vw, 100dvh * 16 / 9);
+  --height: max(100dvh, 100vw * 9 / 16);
+  --focus-x: 0.5;
+  --focus-y: 0.5;
+  --left: clamp(100vw - var(--width), 50vw - var(--focus-x) * var(--width), 0px);
+  --top: clamp(100dvh - var(--height), 50dvh - var(--focus-y) * var(--height), 0px);
+
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--width);
+  height: var(--height);
+  container-type: size;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--zoom-duration) var(--zoom-ease),
+    opacity var(--zoom-duration) ease;
+}
+
+.scene.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    transform var(--zoom-duration) var(--zoom-ease),
+    opacity 0s;
+}
+
+/* A scene we have zoomed "through" */
+.scene.is-past {
+  z-index: 2;
+  transform: scale(5);
+}
+
+#scene1 {
+  --focus-x: 0.45;
+  --focus-y: 0.25;
+}
+
+#scene2,
+#scene4 {
+  --focus-x: 0.57;
+  --focus-y: 0.67;
+}
+
+/* Bottom edge: keeps both the icons and the home button on wide screens */
+#scene3 {
+  --focus-x: 0.49;
+  --focus-y: 1;
+}
+
+/* ---------- Image layers ---------- */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.layer--low {
+  top: 1%;
+}
+
+.sways {
+  animation: wind 5s ease-in-out infinite;
+}
+
+/* In the middle of the screen, also when part of the scene is cut off */
+.scene__heading {
+  position: absolute;
+  left: calc(50vw - var(--left));
+  top: calc(50dvh - var(--top));
+  width: 92vw;
+  transform: translate(-50%, -50%);
+  color: #3d352b;
+  font: 700 clamp(3rem, 8vw, 8rem) / 1 var(--font-heading);
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 0 0.1em #fff8e4,
+    0 0 0.35em #fff8e4;
+}
+
+/* ---------- Round buttons ---------- */
+
+/* Position (--x, --y) and --size are relative to the scene */
+.hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  transform: translate(-50%, -50%);
+  border: 4px solid transparent;
+  border-radius: 50%;
+  background: var(--circle-fill);
+  cursor: pointer;
+  animation: pulse 1.8s infinite;
+  transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .hotspot:hover {
+    background: var(--circle-fill-hover);
+  }
+}
+
+.hotspot--window {
+  --x: 45%;
+  --y: 25%;
+  --size: 13cqw;
+
+  border-color: #fff;
+  backdrop-filter: blur(2px);
+}
+
+.hotspot--phone {
+  --x: 57%;
+  --y: 67%;
+  --size: 6cqw;
+
+  backdrop-filter: blur(2px);
+}
+
+.hotspot--video,
+.hotspot--picture,
+.hotspot--mail,
+.hotspot--home {
+  --y: 34%;
+  --size: 4cqw;
+}
+
+.hotspot--video {
+  --x: 42%;
+}
+
+.hotspot--picture {
+  --x: 49%;
+}
+
+.hotspot--mail {
+  --x: 55%;
+}
+
+.hotspot--home {
+  --x: 49.5%;
+  --y: 83.9%;
+
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.8s ease,
+    background-color 0.2s ease;
+}
+
+.hotspot--home.is-visible {
+  visibility: visible;
+  opacity: 1;
+}

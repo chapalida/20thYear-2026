@@ -1,0 +1,21 @@
+{
+  "name": "20thyear-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small interactive story for our 20th anniversary.",
+  "type": "module",
+  "scripts": {
+    "start": "http-server . -c-1 -p 8080",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && eslint .",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "http-server": "^14.1.1",
+    "prettier": "^3.10.3"
+  }
+}

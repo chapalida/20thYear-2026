@@ -1,0 +1,70 @@
+/* Reset, shared values and shared animations */
+
+@font-face {
+  font-family: Caveat;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/caveat-bold.woff2") format("woff2");
+}
+
+:root {
+  --font-heading: Caveat, cursive;
+  --font-text: -apple-system, "Segoe UI", Roboto, sans-serif;
+  --circle-fill: rgb(255 255 255 / 25%);
+  --circle-fill-hover: rgb(255 255 255 / 30%);
+  --zoom-duration: 1.2s;
+  --zoom-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+:focus-visible {
+  outline: 3px solid #0a4fd0;
+  outline-offset: 3px;
+}
+
+/* With a mouse the circles start out clearer, so that the hover color stands out */
+@media (hover: hover) {
+  :root {
+    --circle-fill: rgb(255 255 255 / 10%);
+  }
+}
+
+@keyframes wind {
+  0%,
+  100% {
+    transform: skewX(-2deg) rotate(-0.6deg);
+  }
+  50% {
+    transform: skewX(2deg) rotate(0.6deg);
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 70%);
+  }
+  to {
+    box-shadow: 0 0 0 28px rgb(255 255 255 / 0%);
+  }
+}
+
+/* For people who turned on "reduce motion" on their device */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::backdrop {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+}
